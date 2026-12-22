@@ -107,8 +107,7 @@ form {
   right: 1rem;
 }
 
-.error-empty-msg,
-.error-invalid-msg {
+.error-msg {
   color: var(--color-red-400);
   text-align: right;
   font-weight: 500;

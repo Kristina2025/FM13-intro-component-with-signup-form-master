@@ -56,6 +56,7 @@
                   name="first-name"
                   aria-label="First name"
                   placeholder="First Name"
+                  aria-describedby="first-name-error"
                   required
                 />
                 <img
@@ -65,7 +66,7 @@
                   hidden
                 />
               </div>
-              <p class="error-empty-msg" hidden>First Name cannot be empty</p>
+              <p id="first-name-error" class="error-msg" hidden></p>
             </div>
             <div class="input">
               <div class="input-field">
@@ -81,10 +82,11 @@
                   src="images/icon-error.svg"
                   alt=""
                   class="error-icon"
+                  aria-describedby="last-name-error"
                   hidden
                 />
               </div>
-              <p class="error-empty-msg" hidden>Last Name cannot be empty</p>
+              <p id="last-name-error" class="error-msg" hidden></p>
             </div>
             <div class="input">
               <div class="input-field">
@@ -94,6 +96,7 @@
                   name="email"
                   aria-label="email"
                   placeholder="Email Address"
+                  aria-describedby="email-error"
                   required
                 />
                 <img
@@ -103,10 +106,7 @@
                   hidden
                 />
               </div>
-              <p class="error-empty-msg" hidden>Email cannot be empty</p>
-              <p class="error-invalid-msg" hidden>
-                Looks like this is not an email.
-              </p>
+              <p id="email-error" class="error-msg" hidden></p>
             </div>
             <div class="input">
               <div class="input-field">
@@ -116,6 +116,7 @@
                   name="password"
                   aria-label="password"
                   placeholder="Password"
+                  aria-describedby="password-error"
                   required
                 />
                 <img
@@ -125,7 +126,7 @@
                   hidden
                 />
               </div>
-              <p class="error-empty-msg" hidden>Password cannot be empty</p>
+              <p id="password-error" class="error-msg" hidden></p>
             </div>
             <button type="submit" class="main-btn">
               Claim your free trial
