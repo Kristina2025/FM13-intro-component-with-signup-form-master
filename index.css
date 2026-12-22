@@ -113,9 +113,9 @@ form {
   text-align: right;
   font-weight: 500;
   font-style: italic;
-  font-size: 0.688;
+  font-size: 0.688rem;
   line-height: 155%;
-  border-top: 0.5rem;
+  margin-top: 0.5rem;
 }
 
 .main-btn {
@@ -146,7 +146,8 @@ form {
   line-height: 21px;
 }
 
-.terms span {
+.terms-link {
+  text-decoration: none;
   color: var(--color-red-400);
 }
 
@@ -190,6 +191,9 @@ form {
 
 /* ------------ DESKTOT VIEW */
 @media (min-width: 1200px) {
+  body {
+    background: url("./images/bg-intro-desktop.png"), #ff7979;
+  }
   .container {
     max-width: 69.563rem;
     flex-direction: row;
