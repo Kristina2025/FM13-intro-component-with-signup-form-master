@@ -42,7 +42,6 @@ function getErrorMsg(inpt, errType) {
   } else if (errType === "ivalid-email") {
     errMsg = "Looks like this is not an email";
   }
-  console.log(errMsg);
   return errMsg;
 }
 
