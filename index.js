@@ -10,7 +10,7 @@ signUpForm.addEventListener("submit", function (e) {
   for (let inpt of allInputEls) {
     const errImgEl = inpt.nextElementSibling;
     const errMsgEl = inpt.parentElement.nextElementSibling;
-    hideError(inpt, errImgEl, errMsgEl, true);
+    showError(inpt, errImgEl, errMsgEl, false);
 
     const isInputFilled = inpt.value.trim();
     const isEmailValid = valid(inpt.value);
@@ -23,7 +23,7 @@ signUpForm.addEventListener("submit", function (e) {
       if (!firstIvalidInput) {
         firstIvalidInput = inpt;
       }
-      hideError(inpt, errImgEl, errMsgEl, false);
+      showError(inpt, errImgEl, errMsgEl, true);
     }
   }
   if (allValid) signUpForm.reset();
@@ -46,9 +46,9 @@ function getErrorMsg(inpt, errType) {
   return errMsg;
 }
 
-function hideError(inpt, errImgEl, errMsgEl, isHidden) {
-  if (isHidden) inpt.removeAttribute("aria-invalid");
-  else inpt.setAttribute("aria-invalid", false);
-  errImgEl.hidden = isHidden;
-  errMsgEl.hidden = isHidden;
+function showError(inpt, errImgEl, errMsgEl, show) {
+  if (!show) inpt.removeAttribute("aria-invalid");
+  else inpt.setAttribute("aria-invalid", true);
+  errImgEl.hidden = !show;
+  errMsgEl.hidden = !show;
 }
