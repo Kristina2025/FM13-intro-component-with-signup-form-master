@@ -5,13 +5,17 @@ const valid = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 signUpForm.addEventListener("submit", function (e) {
   e.preventDefault();
   let firstIvalidInput = null;
+  let allValid = true;
+
   for (let inpt of allInputEls) {
     const errImgEl = inpt.nextElementSibling;
     const errMsgEl = inpt.parentElement.nextElementSibling;
+    hideError(inpt, errImgEl, errMsgEl, true);
+
     const isInputFilled = inpt.value.trim();
     const isEmailValid = valid(inpt.value);
-    hideError(inpt, errImgEl, errMsgEl, true);
     if (!isInputFilled || (inpt.id === "email" && !isEmailValid)) {
+      allValid = false;
       errMsgEl.innerText =
         inpt.id == "email" && isInputFilled
           ? getErrorMsg(inpt, "ivalid-email")
@@ -22,7 +26,8 @@ signUpForm.addEventListener("submit", function (e) {
       hideError(inpt, errImgEl, errMsgEl, false);
     }
   }
-  firstIvalidInput.focus();
+  if (allValid) signUpForm.reset();
+  if (firstIvalidInput) firstIvalidInput.focus();
 });
 
 // TODO: try to simplify this function. There's too much repetition
@@ -42,7 +47,8 @@ function getErrorMsg(inpt, errType) {
 }
 
 function hideError(inpt, errImgEl, errMsgEl, isHidden) {
-  inpt.setAttribute("aria-valid", !isHidden);
+  if (isHidden) inpt.removeAttribute("aria-invalid");
+  else inpt.setAttribute("aria-invalid", false);
   errImgEl.hidden = isHidden;
   errMsgEl.hidden = isHidden;
 }
