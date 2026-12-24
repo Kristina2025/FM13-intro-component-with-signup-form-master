@@ -34,8 +34,8 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://https://fm13-intro-component-with-signup-form/)
+- Solution URL: [Frontend Mentor Solution](https://www.frontendmentor.io/challenges/intro-component-with-signup-form-5cf91bd49edda32581d28fd1)
+- Live Site URL: [Live Site](https://https://fm13-intro-component-with-signup-form/)
 
 ## My process
 
@@ -50,11 +50,23 @@ Users should be able to:
 ### What I learned
 
 This project allowed me to practice forms and simple validation with JS.
+I struggled getting the function right. There were a lot of things to think about:
+
+- add the error messages dynamically depending on which input was wrong
+- remove the error messages once the user gets them right
+- setting the focus on the first invalid input after the user submits the form
+- clearing all fields after the user correctly insers all inputs
+- making sure the site is accessible with:
+  - adding `aria-live: polite` in my HTML on all dynamically added error messages
+  - adding `aria-describedby` in my HTML on all inputs and linking them to the `id` of the error messages
+  - adding and removing the `aria-invalid` attribute in my JS on incorrectly inputed fiels
+- creating helper functions to make sure the addEventListener function doesn't get too long
 
 ### Continued development
 
-I need to do some more practice with forms, especially with different kinds of inputs (radios, checkboxes, etc.)
+I need to do some more practice with forms, especially with different kinds of inputs (radios, checkboxes, etc.).
+I also need to read more on accessibility.
 
 ## Author
 
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
+- Frontend Mentor - [@Kristina2025](https://www.frontendmentor.io/profile/Kristina2025)
